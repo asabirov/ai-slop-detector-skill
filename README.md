@@ -93,8 +93,8 @@ To try the tool with no install, run this. The first scan fails on purpose, beca
 REPO=github:asabirov/ai-slop-detector-skill
 printf 'Great question! Here is the summary.\n' > slop.md
 printf 'The build takes four minutes.\n' > clean.md
-npx -y "$REPO#v2.12.0" slop.md --level 1
-npx -y "$REPO#v2.12.0" clean.md --level 1
+npx -y "$REPO#v2.12.1" slop.md --level 1
+npx -y "$REPO#v2.12.1" clean.md --level 1
 ```
 
 ```text
@@ -114,8 +114,8 @@ In CI, pin a release tag. An unpinned run follows `main`, and a rule that gets s
 
 ```bash
 REPO=github:asabirov/ai-slop-detector-skill
-npx -y "$REPO#v2.12.0" src scripts --level 1
-npx -y "$REPO#v2.12.0" 'src/**/*.js' --json
+npx -y "$REPO#v2.12.1" src scripts --level 1
+npx -y "$REPO#v2.12.1" 'src/**/*.js' --json
 ```
 
 | Task | Command |
