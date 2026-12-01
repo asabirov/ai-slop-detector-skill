@@ -90,6 +90,10 @@ with `feat:` or `fix:`. A plain title such as "Flag replies that echo the
 preceding message" cuts nothing, and the work waits unreleased. Name the
 squash commit with a conventional header when the change should ship.
 
+To release work that already waits on `main`, merge a small PR with a `fix:`
+or `feat:` header, as #101 and #137 did. Give the PR at least one changed
+file. A PR with no changed file cannot pass the merge gate.
+
 ## A release renames the tags in the README
 
 After each release, the release workflow opens a pull request that renames
