@@ -284,6 +284,7 @@ values are stable — reference them in allowlists and PR notes.
 | `placeholder-names-entity` | 2 | warning | A `placeholder` or `aria-label` on a text `input` or `textarea` restates its nearest heading or `label` text. |
 | `prototype-explainer` | 2 | warning | Visible text explains the page's own prototype or build (prototype, simulated, imitates, plain/vanilla JS). |
 | `repeated-text-button` | 2 | warning | Three or more button-like controls with the same visible text in one `ul`, `ol`, `table`, `tbody` or a run of sibling `li`/`tr` rows. Icon-only controls do not count. |
+| `verbose-help-text` | 2 | warning | A help line or instruction in UI markup restates the control it sits beside, or offers an optional step that adds no fact. |
 | `gradient-text` | 2 | warning | Gradient clipped into text is decorative emphasis. |
 | `ai-gradient` | 2 | warning | Pink, violet and purple gradient combinations are a common generated UI default. |
 | `glow-shadow` | 2 | warning | A colored zero-offset shadow creates a decorative halo. |

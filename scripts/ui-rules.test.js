@@ -30,7 +30,7 @@ describe('redundant UI copy', { timeout: 1000 }, () => {
   const names = ['multiword-control', 'inset-accent-marker', 'repeated-field-caption',
     'restated-status-badge', 'marker-explainer', 'restated-control-period',
     'restated-table-count', 'context-noun-control', 'restated-title-subline',
-    'placeholder-names-entity', 'prototype-explainer', 'repeated-text-button'];
+    'placeholder-names-entity', 'prototype-explainer', 'repeated-text-button', 'verbose-help-text'];
   const hits = (html, name) => RULES.find((rule) => rule.id === name).test(parse(html, { ext: 'html' }));
   for (const name of names) {
     it(`${name} flags its positive fixture and leaves its negative fixture silent`, { timeout: 1000 }, () => {
@@ -38,6 +38,18 @@ describe('redundant UI copy', { timeout: 1000 }, () => {
       assert.deepEqual(hits(fs.readFileSync(path.join(fixtures, 'near-miss-ui-redundant-copy.html'), 'utf8'), name), []);
     });
   }
+  it('reports the two Connect Stripe help lines from apliteni/apli.tech#559', { timeout: 1000 }, () => {
+    const html = '<form><label>Invoices <select><option selected>Read</option></select></label>' +
+      '<label>Charges and refunds <select><option selected>Read</option></select></label>' +
+      '<label>Other permissions <select><option selected>None</option></select></label>' +
+      '<p>Set Invoices to Read and Charges and refunds to Read. Set all other permissions to None.</p></form>' +
+      '<form><label>Revenue sync <input></label>' +
+      '<p>If this product has revenue outside Stripe, you can replace a week by hand.</p></form>';
+    assert.deepEqual(spans(html, 'verbose-help-text'), [
+      'Set Invoices to Read and Charges and refunds to Read. Set all other permissions to None.',
+      'If this product has revenue outside Stripe, you can replace a week by hand.',
+    ]);
+  });
   it('reports a sentence link once and leaves short controls silent', { timeout: 1000 }, () => {
     assert.equal(hits('<a role="button" href="/report">Open the payout report</a>', 'multiword-control').length, 1);
     assert.deepEqual(hits('<button>Save</button><button>Undo</button><button aria-label="Close"><svg></svg></button>', 'multiword-control'), []);

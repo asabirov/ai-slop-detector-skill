@@ -398,6 +398,8 @@ function normalized(text) { return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu
 // A verb with no object ("Clear all") names the action completely; adding the
 // object back ("Clear all filters") is what the rule still flags.
 const VERB_ALL_ONLY = /^\p{L}+ all$/u;
+const OPTIONAL_OFFER = /^if\s+[^.!?]+,\s*you can\s+[^.!?]+[.]?$/i;
+const STEP_VALUE = /^set\s+.+\s+to\s+[a-z][a-z-]*$/i;
 
 module.exports = [
   rule('multiword-control', 2, 'A multi-word action label makes a control harder to scan.', 'Use one clear verb for the action.', (ctx) => {
@@ -755,6 +757,16 @@ module.exports = [
       if (!control(el)) return [];
       const label = boundaryText(info, i, control);
       return redundantContextNoun(label, info.contextNoun[i]) ? [label] : [];
+    });
+  }),
+  rule('verbose-help-text', 2, 'A help line restates the control it sits beside, or offers an optional step that adds no fact.', 'Remove the line, or replace it with a fact the control does not show.', (ctx) => {
+    if (!ctx.isHtml) return [];
+    const info = data(ctx), { elements } = info;
+    return elements.flatMap((el, i) => {
+      if (!isCaption(el) || el.inCode || info.hidden[i] || info.live[i]) return [];
+      const text = boundaryText(info, i, isCaption);
+      if (!OPTIONAL_OFFER.test(text) && !text.split(/[.!?]+/).some((s) => STEP_VALUE.test(s.trim()))) return [];
+      return [text.slice(0, 90)];
     });
   }),
   cssRule('gradient-text', 2, 'Gradient clipped into text is decorative emphasis.', 'Use type size or weight for emphasis.', (p) => /gradient\(/.test(background(p)) && (p['background-clip'] === 'text' || p['-webkit-background-clip'] === 'text'), true),
