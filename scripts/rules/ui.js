@@ -400,6 +400,7 @@ function normalized(text) { return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu
 const VERB_ALL_ONLY = /^\p{L}+ all$/u;
 const OPTIONAL_OFFER = /^if\s+[^.!?]+,\s*you can\s+[^.!?]+[.]?$/i;
 const STEP_VALUE = /^set\s+.+\s+to\s+[a-z][a-z-]*$/i;
+const FACT_MARKER = /\b(?:because|since|therefore|thus|otherwise|only|must|cannot|can't|never|requir\w*|except|unless|without|at least|at most|up to|lose|loses|lost|overwrite|expire|expires|delete|deletes|fail|fails|recover|recovery|reset|restore|backup|contact|support)\b/i;
 
 module.exports = [
   rule('multiword-control', 2, 'A multi-word action label makes a control harder to scan.', 'Use one clear verb for the action.', (ctx) => {
@@ -765,7 +766,9 @@ module.exports = [
     return elements.flatMap((el, i) => {
       if (!isCaption(el) || el.inCode || info.hidden[i] || info.live[i]) return [];
       const text = boundaryText(info, i, isCaption);
-      if (!OPTIONAL_OFFER.test(text) && !text.split(/[.!?]+/).some((s) => STEP_VALUE.test(s.trim()))) return [];
+      if (FACT_MARKER.test(text)) return [];
+      const steps = text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean);
+      if (!OPTIONAL_OFFER.test(text) && !(steps.length && steps.every((s) => STEP_VALUE.test(s)))) return [];
       return [text.slice(0, 90)];
     });
   }),

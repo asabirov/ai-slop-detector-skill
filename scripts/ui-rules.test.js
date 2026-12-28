@@ -50,6 +50,13 @@ describe('redundant UI copy', { timeout: 1000 }, () => {
       'If this product has revenue outside Stripe, you can replace a week by hand.',
     ]);
   });
+  it('keeps a help line that adds a fact beyond the control', { timeout: 1000 }, () => {
+    const html = '<form><label>Password <input></label>' +
+      '<p>If you forget your password, you can recover access with a backup code.</p></form>' +
+      '<form><label>Currency <select><option selected>EUR</option></select></label>' +
+      '<p>Set Currency to EUR. This account accepts only euros.</p></form>';
+    assert.deepEqual(spans(html, 'verbose-help-text'), []);
+  });
   it('reports a sentence link once and leaves short controls silent', { timeout: 1000 }, () => {
     assert.equal(hits('<a role="button" href="/report">Open the payout report</a>', 'multiword-control').length, 1);
     assert.deepEqual(hits('<button>Save</button><button>Undo</button><button aria-label="Close"><svg></svg></button>', 'multiword-control'), []);
