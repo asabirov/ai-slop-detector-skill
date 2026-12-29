@@ -1,6 +1,5 @@
 {
   "name": "@apliteni/slop-detector",
-  "version": "0.0.0",
   "private": true,
   "description": "Deterministic AI-slop linter — visual, text and code-comment rules over HTML, markdown, prose and source files. Not published to npm; run it straight from this repository.",
   "license": "MIT",

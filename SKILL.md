@@ -1,5 +1,7 @@
 ---
 name: ai-slop-detector
+metadata:
+  version: "2.13.0"
 description: "Use before opening a PR, sending a review page, or delivering other finished work, even unasked; also when asked to check for AI slop. Not for routine chat replies."
 ---
 
